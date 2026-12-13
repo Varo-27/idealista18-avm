@@ -1,6 +1,6 @@
 # idealista18-avm
 
-An automated valuation model (AVM) estimates the market value of a property. Banks, property portals and appraisers use them every day, and an estimate is only useful if it is clear how far it can be trusted. This project builds an AVM for homes for sale on real 2018 listings from Madrid, Barcelona and Valencia.
+An automated valuation model (AVM) estimates the market value of a property. Banks, property portals and appraisers use them every day, and an estimate is only useful if it is clear how far it can be trusted. This project builds an AVM for homes for sale on real 2018 listings (the adverts of a property portal, each with its asking price) from Madrid, Barcelona and Valencia.
 
 ## Getting started
 
@@ -14,7 +14,8 @@ An automated valuation model (AVM) estimates the market value of a property. Ban
 
    The first run downloads the source data, about 14 MB, which can take a few minutes; later runs take less than a minute. The script says what it is doing at each step. `data/` is not versioned: each clone builds its own.
 4. Read [`00a_exploring_the_listings.ipynb`](00a_exploring_the_listings.ipynb): the exploration of the table behind the first model's decisions (which listings, which columns, and why).
-5. Open [`00b_a_first_model.ipynb`](00b_a_first_model.ipynb): it applies those decisions and prepares the columns of a first model. Continue working on it to create your first model.
+5. Read [`00b_a_first_model.ipynb`](00b_a_first_model.ipynb): it applies those decisions and fits a first model, a linear regression and a decision tree, whose errors every later model has to beat.
+6. Continue with the steps of the [work plan](WORK_PLAN.md), which says what each step asks and when it opens.
 
 > [!NOTE]
 > **Optional reading: how the table is built.** [Building the dataset](docs/building-the-dataset/README.md) explains, in two notebooks, what `build_dataset.py` does and why: reading R data files, decoding columns, adding each listing's neighbourhood, checking the data's quality. It is data engineering rather than machine learning: the project starts from the table the script builds, and working on it doesn't require reading this.
@@ -23,7 +24,7 @@ The project's documentation is in [`docs/`](docs/README.md).
 
 ## Data and licence
 
-The source is [idealista18](https://github.com/paezha/idealista18) (Rey-Blanco, Arbués, López & Páez, 2024, *Environment and Planning B*, [doi:10.1177/23998083241242844](https://doi.org/10.1177/23998083241242844)): the sale listings of the idealista portal in Madrid, Barcelona and Valencia during 2018, extracted once per quarter. It holds 189,923 listings: 94,815 in Madrid, 61,486 in Barcelona and 33,622 in Valencia. Each has its asking price, floor area, rooms and bathrooms, amenities, construction year, data from the Spanish cadastre, coordinates, the distances to the city centre, the nearest metro station and a main street, its neighbourhood, and its quarter.
+The source is [idealista18](https://github.com/paezha/idealista18) (Rey-Blanco, Arbués, López & Páez, 2024, *Environment and Planning B*, [doi:10.1177/23998083241242844](https://doi.org/10.1177/23998083241242844)): the sale listings of the idealista portal in Madrid, Barcelona and Valencia during 2018, extracted once per quarter. It holds 189,923 rows, each a listing as one extraction found it: 94,815 in Madrid, 61,486 in Barcelona and 33,622 in Valencia. Each has its asking price, floor area, rooms and bathrooms, amenities, construction year, data from the Spanish cadastre, coordinates, the distances to the city centre, the nearest metro station and a main street, its neighbourhood, and its quarter.
 
 The working table, `data/idealista18_listings.parquet`, is built from the source by `build_dataset.py`, which also writes a report of what the data-quality checks found ([Building the dataset](docs/building-the-dataset/README.md) explains each step). The table is not cleaned for modelling: which columns and rows a model may use is a decision of the project, to justify.
 
